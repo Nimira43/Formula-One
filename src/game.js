@@ -5,6 +5,8 @@ import { sponsorSelect } from './scenes/sponsorSelect.js'
 import { driverDraft } from './scenes/driverDraft.js'
 import { lineup } from './scenes/lineup.js'
 import { management } from './scenes/management.js'
+import { briefing } from './scenes/briefing.js'
+import { race } from './scenes/race.js'
 
 const SCENES = {
   title,
@@ -13,6 +15,8 @@ const SCENES = {
   driverDraft,
   lineup,
   management,
+  briefing,
+  race,
 }
 
 export function createGame(screen) {
@@ -22,6 +26,8 @@ export function createGame(screen) {
     numPlayers: 1,
     players: [],
     seats: {}, // teamId -> [driverId, driverId]
+    cars: {}, // teamId -> [{ driverId, power, car, crew }, ...]
+    round: 0,
     scene: null,
 
     go(name, params = {}) {

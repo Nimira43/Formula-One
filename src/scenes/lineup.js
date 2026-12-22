@@ -1,6 +1,7 @@
 import { C } from '../screen.js'
 import { clean } from '../font.js'
 import { SEASON } from '../rules.js'
+import { initSeason } from '../season.js'
 
 export function lineup(game) {
   const { teams, drivers } = game.data
@@ -29,6 +30,7 @@ export function lineup(game) {
     },
 
     key() {
+      initSeason(game)
       game.go('management')
     },
   }
