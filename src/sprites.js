@@ -35,7 +35,7 @@ const PANEL_X = 14
 const PANEL_W = 9
 const PANEL_Y = 4
 
-export function drawCar(ctx, x, y, team, number, outline = false) {
+export function drawCar(ctx, x, y, team, number, outline = false, scale = 1) {
   const colours = {
     B: C[team.colour],
     T: C[team.trim],
@@ -46,7 +46,13 @@ export function drawCar(ctx, x, y, team, number, outline = false) {
     ctx.fillStyle = C.BLACK
     CAR.forEach((line, dy) => {
       for (let dx = 0; dx < CAR_W; dx++) {
-        if (line[dx] !== '.') ctx.fillRect(x + dx - 1, y + dy - 1, 3, 3)
+        if (line[dx] !== '.')
+          ctx.fillRect(
+            x + (dx - 1) * scale,
+            y + (dy - 1) * scale,
+            3 * scale,
+            3 * scale,
+          )
       }
     })
   }
@@ -55,12 +61,19 @@ export function drawCar(ctx, x, y, team, number, outline = false) {
       const ch = line[dx]
       if (ch === '.') continue
       ctx.fillStyle = colours[ch]
-      ctx.fillRect(x + dx, y + dy, 1, 1)
+      ctx.fillRect(x + dx * scale, y + dy * scale, scale, scale)
     }
   })
   if (number != null) {
     const digits = String(number).length
-    const nx = x + PANEL_X + Math.floor((PANEL_W - (digits * 4 - 1)) / 2)
-    drawTinyNumber(ctx, number, nx, y + PANEL_Y, C.BLACK)
+    const nx = PANEL_X + Math.floor((PANEL_W - (digits * 4 - 1)) / 2)
+    drawTinyNumber(
+      ctx,
+      number,
+      x + nx * scale,
+      y + PANEL_Y * scale,
+      C.BLACK,
+      scale,
+    )
   }
 }

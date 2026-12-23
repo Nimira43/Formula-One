@@ -1,9 +1,11 @@
 // 2027 calendar, 24 rounds. km = lap length.
 // Races are 290 km in 2027 (Monaco keeps its usual 78 laps); see lapsFor() in rules.js.
 // banner is the short name painted on the grandstand, as in the original.
+// rain is the chance of a wet race (0-1), which drives the weather forecast.
 export const CALENDAR = [
   {
     id: 'bahrain',
+    rain: 0.03,
     title: 'Bahrain Grand Prix',
     banner: 'Bahrain',
     circuit: 'Sakhir',
@@ -12,6 +14,7 @@ export const CALENDAR = [
   },
   {
     id: 'saudi',
+    rain: 0.03,
     title: 'Saudi Arabian Grand Prix',
     banner: 'S.Arabia',
     circuit: 'Jeddah',
@@ -20,6 +23,7 @@ export const CALENDAR = [
   },
   {
     id: 'australia',
+    rain: 0.25,
     title: 'Australian Grand Prix',
     banner: 'Australia',
     circuit: 'Albert Park',
@@ -28,6 +32,7 @@ export const CALENDAR = [
   },
   {
     id: 'japan',
+    rain: 0.35,
     title: 'Japanese Grand Prix',
     banner: 'Japan',
     circuit: 'Suzuka',
@@ -36,6 +41,7 @@ export const CALENDAR = [
   },
   {
     id: 'china',
+    rain: 0.3,
     title: 'Chinese Grand Prix',
     banner: 'China',
     circuit: 'Shanghai',
@@ -44,6 +50,7 @@ export const CALENDAR = [
   },
   {
     id: 'miami',
+    rain: 0.25,
     title: 'Miami Grand Prix',
     banner: 'Miami',
     circuit: 'Miami',
@@ -52,6 +59,7 @@ export const CALENDAR = [
   },
   {
     id: 'canada',
+    rain: 0.3,
     title: 'Canadian Grand Prix',
     banner: 'Canada',
     circuit: 'Montreal',
@@ -60,6 +68,7 @@ export const CALENDAR = [
   },
   {
     id: 'monaco',
+    rain: 0.2,
     title: 'Monaco Grand Prix',
     banner: 'Monaco',
     circuit: 'Monte Carlo',
@@ -69,6 +78,7 @@ export const CALENDAR = [
   },
   {
     id: 'portugal',
+    rain: 0.15,
     title: 'Portuguese Grand Prix',
     banner: 'Portugal',
     circuit: 'Portimao',
@@ -77,6 +87,7 @@ export const CALENDAR = [
   },
   {
     id: 'britain',
+    rain: 0.4,
     title: 'British Grand Prix',
     banner: 'Britain',
     circuit: 'Silverstone',
@@ -85,6 +96,7 @@ export const CALENDAR = [
   },
   {
     id: 'austria',
+    rain: 0.3,
     title: 'Austrian Grand Prix',
     banner: 'Austria',
     circuit: 'Red Bull Ring',
@@ -93,6 +105,7 @@ export const CALENDAR = [
   },
   {
     id: 'belgium',
+    rain: 0.5,
     title: 'Belgian Grand Prix',
     banner: 'Belgium',
     circuit: 'Spa',
@@ -101,6 +114,7 @@ export const CALENDAR = [
   },
   {
     id: 'hungary',
+    rain: 0.2,
     title: 'Hungarian Grand Prix',
     banner: 'Hungary',
     circuit: 'Hungaroring',
@@ -109,6 +123,7 @@ export const CALENDAR = [
   },
   {
     id: 'italy',
+    rain: 0.2,
     title: 'Italian Grand Prix',
     banner: 'Italy',
     circuit: 'Monza',
@@ -117,6 +132,7 @@ export const CALENDAR = [
   },
   {
     id: 'spain',
+    rain: 0.1,
     title: 'Spanish Grand Prix',
     banner: 'Spain',
     circuit: 'Madring',
@@ -125,6 +141,7 @@ export const CALENDAR = [
   },
   {
     id: 'azerbaijan',
+    rain: 0.1,
     title: 'Azerbaijan Grand Prix',
     banner: 'Baku',
     circuit: 'Baku',
@@ -133,6 +150,7 @@ export const CALENDAR = [
   },
   {
     id: 'turkey',
+    rain: 0.25,
     title: 'Turkish Grand Prix',
     banner: 'Turkey',
     circuit: 'Istanbul Park',
@@ -141,6 +159,7 @@ export const CALENDAR = [
   },
   {
     id: 'singapore',
+    rain: 0.35,
     title: 'Singapore Grand Prix',
     banner: 'Singapore',
     circuit: 'Marina Bay',
@@ -149,6 +168,7 @@ export const CALENDAR = [
   },
   {
     id: 'usa',
+    rain: 0.15,
     title: 'United States Grand Prix',
     banner: 'U.S.A.',
     circuit: 'Austin',
@@ -157,6 +177,7 @@ export const CALENDAR = [
   },
   {
     id: 'mexico',
+    rain: 0.15,
     title: 'Mexico City Grand Prix',
     banner: 'Mexico',
     circuit: 'Mexico City',
@@ -165,6 +186,7 @@ export const CALENDAR = [
   },
   {
     id: 'brazil',
+    rain: 0.45,
     title: 'Sao Paulo Grand Prix',
     banner: 'Brazil',
     circuit: 'Interlagos',
@@ -173,6 +195,7 @@ export const CALENDAR = [
   },
   {
     id: 'lasvegas',
+    rain: 0.03,
     title: 'Las Vegas Grand Prix',
     banner: 'Las Vegas',
     circuit: 'Las Vegas',
@@ -181,6 +204,7 @@ export const CALENDAR = [
   },
   {
     id: 'qatar',
+    rain: 0.03,
     title: 'Qatar Grand Prix',
     banner: 'Qatar',
     circuit: 'Lusail',
@@ -189,6 +213,7 @@ export const CALENDAR = [
   },
   {
     id: 'abudhabi',
+    rain: 0.02,
     title: 'Abu Dhabi Grand Prix',
     banner: 'Abu Dhabi',
     circuit: 'Yas Marina',

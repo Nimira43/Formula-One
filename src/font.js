@@ -52,14 +52,15 @@ const DIGITS = [
   ['111', '101', '111', '001', '111'],
 ]
 
-export function drawTinyNumber(ctx, n, x, y, ink) {
+export function drawTinyNumber(ctx, n, x, y, ink, scale = 1) {
   ctx.fillStyle = ink
   String(n)
     .split('')
     .forEach((d, i) => {
       DIGITS[Number(d)].forEach((row, dy) => {
         for (let dx = 0; dx < 3; dx++) {
-          if (row[dx] === '1') ctx.fillRect(x + i * 4 + dx, y + dy, 1, 1)
+          if (row[dx] === '1')
+            ctx.fillRect(x + (i * 4 + dx) * scale, y + dy * scale, scale, scale)
         }
       })
     })

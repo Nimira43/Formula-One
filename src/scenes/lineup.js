@@ -1,6 +1,5 @@
 import { C } from '../screen.js'
 import { clean } from '../font.js'
-import { SEASON } from '../rules.js'
 import { initSeason } from '../season.js'
 
 export function lineup(game) {
@@ -14,7 +13,7 @@ export function lineup(game) {
       s.setBorder(C.BLUE)
       s.cls(C.CYAN)
       s.bar(0, 1, C.BLUE)
-      s.center(`${SEASON} LINE-UP`, 0, C.BRIGHT_WHITE)
+      s.center(`${game.season} LINE-UP`, 0, C.BRIGHT_WHITE)
 
       teams.forEach((team, i) => {
         const row = 2 + i * 2

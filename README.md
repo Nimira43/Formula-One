@@ -15,19 +15,24 @@ npm run dev
 - Team selection: type a name, `ENTER`, then `Up`/`Down` and `ENTER`
 - Sponsors: `Up`/`Down`, `ENTER` to sign, `DELETE` to undo (two each)
 - Driver selection: arrow keys, `ENTER` to sign
-- Car set-up: `Up`/`Down` to pick a row, `ENTER`, then `B` to buy a new component or `I` to try to improve the current one, then type an amount in £'000 and `ENTER` (`ESC` cancels). £200,000 buys a new 100% component; anything over that is wasted; `ENTER` on an empty Driver row hires a free driver; `R` goes to the race
+- Weather report: `Up`/`Down` and `ENTER`, or `S` `M` `H` `I` `W`, to choose Soft, Medium, Hard, Intermediate or Wet tyres
+- Car set-up: `Up`/`Down` to pick a row, `ENTER`, then `B` to buy a new component or `I` to try to improve the current one, then type an amount in £'000 and `ENTER` (`ESC` cancels). £200,000 buys a new 100% component; anything over that is wasted. `ENTER` on an empty Driver row hires a free driver. `R` goes to the race
+- Race: player 1 calls cars in with `1` / `2`, player 2 with `9` / `0` (press again to cancel). `F` fast forward, `S` sound on/off
+- Pit stop: arrow keys move the tyre gun, hammer `SPACE` on each wheel - and on the rear wing when there's a repair. `S` `M` `H` `I` `W` choose the tyres to fit (the right ones for the weather are picked for you)
+- Results: `T` saves the screen as a PNG (the ZX Printer, reborn)
 
-## Built so far
+## How it plays
 
-- 320×192 (40-column) Spectrum-style screen with border, palette and 8×8 bitmap font (from the public-domain font8x8), scaled to fill the window
-- Title, team selection, sponsorship, driver draft (30-driver pool) and line-up screens
-- Car set-up screen: Driver / Power / Car / Crew bars per car, Overall Efficiency, race-worthiness, Buy new (B) / Improve (I) spending in £'000, hiring free drivers
-- Race briefing with the computer-worked-out starting grid (non-race-worthy cars don't start)
-- Data for 11 teams, 30 drivers, 12 sponsors and the 24-round 2027 calendar in `src/data/`
-
-## Next
-
-Race sim, race screen with lap chart and ticker, pit stops, results and championship tables, editor.
+- Your cars start the season barely race-worthy (20% across the board); the computer teams start well prepared
+- Each race: the grid lines up, the top lights glow red, the bottom pair turn green and the cars pull away. Quiet laps just tick over; when something happens the whole field streams past while the ticker scrolls in the news ("Spun and lost time - no damage", "Engine sick - Coming into pits", "Puncture - Pit stop required"...). On the last lap the marshal waves the chequered flag
+- Pace comes mostly from what you've spent: Power and Car. The driver rating is his form and counts for less; Crew sets how fast your pit stops are
+- Weather: a forecast before each race, and conditions can change mid-race - the ticker warns you two laps ahead. Soft tyres are fast but wear quickly, Medium is the dry compromise, Hard lasts longest; Intermediates for light rain, Wets for heavy rain. On the wrong tyres your drivers lose time, spin more, and come in to change
+- Worn parts fail more often - expect around five retirements a race. Engine, gearbox, chassis and brake problems are either terminal or need a pit stop repair
+- Drivers come into the pits themselves for damage or worn-out tyres, or when you call them
+- Points 25-18-15-12-10-8-6-4-2-1; prize money by position, sponsors pay per race and per point
+- Good results raise a driver's rating; spinning off lowers it; crashes can injure drivers for a few races
+- Your cars wear after every race - keep spending to keep them race-worthy
+- After round 24 the champions are crowned and the next season begins
 
 ## Project layout
 
@@ -36,4 +41,12 @@ Race sim, race screen with lap chart and ticker, pit stops, results and champion
 - `src/sprites.js` – side-on car sprite
 - `src/rules.js` – season constants, points, laps per race
 - `src/store.js` – default data plus edits saved to localStorage
+- `src/sim.js` – the race simulation, lap by lap
+- `src/championship.js` – points, money, ratings, injuries, wear
+- `src/scenery.js` – race backdrop, blimp and start lights
+- `src/audio.js` – square-wave beeper sounds
 - `src/scenes/` – one file per screen
+
+## Next
+
+Saving and continuing a season, the team/driver editor, and season-to-season changes (retirements, engine deals).

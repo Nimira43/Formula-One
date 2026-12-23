@@ -1,3 +1,4 @@
+import { emptyStandings } from './championship.js'
 import {
   MIN_RACEWORTHY,
   NEW_COMPONENT_COST,
@@ -10,6 +11,7 @@ export function initSeason(game) {
   const { teams } = game.data
   const humanTeams = new Set(game.players.map((p) => p.teamId))
   game.round = 0
+  game.standings = emptyStandings()
   game.cars = Object.fromEntries(
     teams.map((t) => {
       // Managers start with barely race-worthy cars: just the red line filled.
@@ -80,12 +82,13 @@ export function freeDrivers(game) {
       .map((c) => c.driverId)
       .filter(Boolean),
   )
-  return game.data.drivers.filter((d) => !used.has(d.id))
+  return game.data.drivers.filter((d) => !used.has(d.id) && !(d.injured > 0))
 }
 
-// One-lap pace: driver matters most, then engine and chassis
+// Pace comes mostly from what's been spent on the engine and chassis;
+// the driver rating is his form, which counts for less
 export function pace(game, car) {
-  return driverRating(game, car) * 0.4 + car.power * 0.3 + car.car * 0.3
+  return driverRating(game, car) * 0.2 + car.power * 0.4 + car.car * 0.4
 }
 
 // The computer works out the grid, as in the original. Cars that

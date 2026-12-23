@@ -7,6 +7,13 @@ import { lineup } from './scenes/lineup.js'
 import { management } from './scenes/management.js'
 import { briefing } from './scenes/briefing.js'
 import { race } from './scenes/race.js'
+import { weatherReport } from './scenes/weatherReport.js'
+import { pitstop } from './scenes/pitstop.js'
+import { results } from './scenes/results.js'
+import { standings } from './scenes/standings.js'
+import { finance } from './scenes/finance.js'
+import { seasonEnd } from './scenes/seasonEnd.js'
+import { SEASON } from './rules.js'
 
 const SCENES = {
   title,
@@ -15,8 +22,14 @@ const SCENES = {
   driverDraft,
   lineup,
   management,
+  weatherReport,
   briefing,
   race,
+  pitstop,
+  results,
+  standings,
+  finance,
+  seasonEnd,
 }
 
 export function createGame(screen) {
@@ -28,6 +41,8 @@ export function createGame(screen) {
     seats: {}, // teamId -> [driverId, driverId]
     cars: {}, // teamId -> [{ driverId, power, car, crew }, ...]
     round: 0,
+    season: SEASON,
+    standings: { drivers: {}, teams: {} },
     scene: null,
 
     go(name, params = {}) {

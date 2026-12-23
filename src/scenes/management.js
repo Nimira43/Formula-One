@@ -97,7 +97,7 @@ export function management(game, { player = 0 } = {}) {
   function leave() {
     if (player + 1 < game.players.length)
       game.go('management', { player: player + 1 })
-    else game.go('briefing')
+    else game.go('weatherReport')
   }
 
   return {
@@ -117,7 +117,7 @@ export function management(game, { player = 0 } = {}) {
 
       s.text(`Current Balance - ${money(p.balance)}`, 1, 18, C.BLACK)
       s.text(
-        `Next: ${race.title}, ${lapsFor(race)} laps`.slice(0, 38),
+        `Next: ${race.title}, ${lapsFor(race)} laps`.slice(0, 39),
         1,
         19,
         C.BLUE,
