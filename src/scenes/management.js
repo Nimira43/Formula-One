@@ -1,5 +1,6 @@
 import { C, W } from '../screen.js'
 import { clean } from '../font.js'
+import { saveGame } from '../store.js'
 import { money, lapsFor, MIN_RACEWORTHY, NEW_COMPONENT_COST } from '../rules.js'
 import {
   driverById,
@@ -20,6 +21,8 @@ const AMOUNT_MAX = 5 // digits, in £'000
 
 // The car set-up screen: four bars per car, spend money to raise them
 export function management(game, { player = 0 } = {}) {
+  // Autosave at the start of every set-up, so a refresh can't lose the season
+  if (player === 0) saveGame(game)
   const p = game.players[player]
   const team = teamById(game, p.teamId)
   const cars = game.cars[p.teamId]
@@ -157,6 +160,7 @@ export function management(game, { player = 0 } = {}) {
           hireCursor = (hireCursor + 1) % list.length
         else if (e.key === 'Enter' && list.length) {
           cars[carIndex()].driverId = list[hireCursor].id
+          saveGame(game)
           say(`${clean(list[hireCursor].name)} signed`)
           mode = 'select'
         }
@@ -183,6 +187,7 @@ export function management(game, { player = 0 } = {}) {
             const gain = improve(car, stat(), budget)
             say(gain ? `${label} improved +${gain}%` : 'Improvement failed!')
           }
+          saveGame(game)
         }
         return
       }

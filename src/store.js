@@ -41,3 +41,49 @@ export function resetData() {
   }
   return defaultData()
 }
+
+// The season in progress: one save slot, written automatically
+const SAVE_KEY = 'formula-one:save'
+const SAVE_FIELDS = [
+  'numPlayers',
+  'players',
+  'seats',
+  'cars',
+  'standings',
+  'round',
+  'season',
+  'data',
+]
+
+export function saveGame(game) {
+  try {
+    const save = { version: 1 }
+    for (const f of SAVE_FIELDS) save[f] = game[f]
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save))
+  } catch {
+    // ignore - the season just won't survive a refresh
+  }
+}
+
+export function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY)
+    if (!raw) return null
+    const save = JSON.parse(raw)
+    return save.version === 1 ? save : null
+  } catch {
+    return null
+  }
+}
+
+// Season, round and race name for the title screen
+export function saveSummary() {
+  const save = loadGame()
+  if (!save) return null
+  const race = save.data.calendar[save.round]
+  return {
+    season: save.season,
+    round: save.round + 1,
+    title: race?.title ?? '',
+  }
+}

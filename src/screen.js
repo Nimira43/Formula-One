@@ -19,6 +19,8 @@ export const C = {
   BRIGHT_WHITE: '#ffffff',
   // Not a Spectrum colour - a modern touch so McLaren can be papaya
   ORANGE: '#ff8000',
+  // Also not Spectrum: a mid grey track so white cars stand out
+  GREY: '#a8a8a8',
 }
 
 export const W = 320 // 40 columns: a little wider than a real Spectrum

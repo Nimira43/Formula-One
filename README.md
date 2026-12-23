@@ -11,7 +11,8 @@ npm run dev
 
 ## Controls
 
-- Title: `1` or `2` players
+- Title: `1` or `2` starts a new game for one or two players, `C` continues your saved season, `E` opens the editor
+- Editor: arrow keys and `ENTER`; `ESC` goes back. Text fields: `ENTER`, type, `ENTER`. Colours: `Left`/`Right`. Numbers: `Left`/`Right` (hold `SHIFT` for 10) or `ENTER` and type. Changes are saved straight away and apply to new games
 - Team selection: type a name, `ENTER`, then `Up`/`Down` and `ENTER`
 - Sponsors: `Up`/`Down`, `ENTER` to sign, `DELETE` to undo (two each)
 - Driver selection: arrow keys, `ENTER` to sign
@@ -47,6 +48,13 @@ npm run dev
 - `src/audio.js` – square-wave beeper sounds
 - `src/scenes/` – one file per screen
 
-## Next
+## Saving
 
-Saving and continuing a season, the team/driver editor, and season-to-season changes (retirements, engine deals).
+The season saves itself automatically - after the driver draft, every time you reach the car set-up screen, and after every purchase or signing. Choose `C - Continue` on the title screen to pick up at the set-up for the current round. There's one save slot, kept in your browser; starting a new game replaces it.
+
+## Modern touches
+
+- 40 columns instead of 32, and a lighter font
+- Papaya orange for McLaren and a grey track, both outside the Spectrum palette
+- Pit stops you play yourself, with a tyre gun
+- The 2027 grid, 2026 F2 drivers in the pool, and a fully editable team and driver list

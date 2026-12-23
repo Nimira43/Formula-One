@@ -7,16 +7,24 @@ export const LANES = [123, 144]
 export const TRACK_TOP = 120
 export const GRASS_TOP = 168
 
-const FACE = [
+// Crowd faces looking left, straight ahead and right: eyes and mouth move
+const face = (eyes, cheeks, mouth) => [
   '..XXXX..',
   '.X....X.',
-  'X.X..X.X',
+  eyes,
   'X......X',
-  'X.X..X.X',
-  'X..XX..X',
+  cheeks,
+  mouth,
   '.X....X.',
   '..XXXX..',
 ]
+const FACES = {
+  left: face('XX.X...X', 'XX..X..X', 'X.XX...X'),
+  centre: face('X.X..X.X', 'X.X..X.X', 'X..XX..X'),
+  right: face('X...X.XX', 'X..X..XX', 'X...XX.X'),
+}
+const CROWD_TOP = 88
+const CROWD_ROWS = 3
 
 // Tiny 3x5 capitals for the blimp
 const TINY = {
@@ -50,7 +58,8 @@ function disc(ctx, cx, cy, r, fill, edge = null) {
   }
 }
 
-function crowd(ctx, x0, x1, y0, rows, paper) {
+function crowd(ctx, x0, x1, y0, rows, paper, look = 'centre') {
+  const FACE = FACES[look]
   ctx.fillStyle = paper
   ctx.fillRect(x0, y0, x1 - x0, rows * 8)
   ctx.fillStyle = C.BLACK
@@ -67,6 +76,29 @@ function crowd(ctx, x0, x1, y0, rows, paper) {
     }
   }
 }
+
+function drawStands(ctx, look) {
+  crowd(ctx, 0, 168, CROWD_TOP, CROWD_ROWS, C.WHITE, look)
+  crowd(ctx, 172, W, CROWD_TOP, CROWD_ROWS, C.BRIGHT_WHITE, look)
+  ctx.fillStyle = C.BLACK
+  ctx.fillRect(168, CROWD_TOP, 4, CROWD_ROWS * 8)
+}
+
+// The grandstands drawn three ways, so the crowd can turn their heads
+export function buildCrowds() {
+  const out = {}
+  for (const look of Object.keys(FACES)) {
+    const canvas = document.createElement('canvas')
+    canvas.width = W
+    canvas.height = CROWD_ROWS * 8
+    const ctx = canvas.getContext('2d')
+    ctx.translate(0, -CROWD_TOP)
+    drawStands(ctx, look)
+    out[look] = canvas
+  }
+  return out
+}
+export const CROWD_Y = CROWD_TOP
 
 // Everything that doesn't move, drawn once per race
 export function buildBackdrop(event, sponsorNames) {
@@ -112,10 +144,7 @@ export function buildBackdrop(event, sponsorNames) {
   ctx.fillRect(196, 85, W - 216, 1)
 
   // Grandstands full of faces
-  crowd(ctx, 0, 168, 88, 3, C.WHITE)
-  crowd(ctx, 172, W, 88, 3, C.BRIGHT_WHITE)
-  ctx.fillStyle = C.BLACK
-  ctx.fillRect(168, 88, 4, 24)
+  drawStands(ctx, 'centre')
 
   // Trackside hoardings
   const styles = [
@@ -144,7 +173,7 @@ export function buildBackdrop(event, sponsorNames) {
   ctx.fillRect(0, TRACK_TOP, W, 2)
   ctx.fillStyle = C.BRIGHT_GREEN
   ctx.fillRect(0, TRACK_TOP + 2, W, 1)
-  ctx.fillStyle = C.WHITE
+  ctx.fillStyle = C.GREY
   ctx.fillRect(0, TRACK_TOP + 3, W, GRASS_TOP - TRACK_TOP - 3)
 
   // Grass along the bottom

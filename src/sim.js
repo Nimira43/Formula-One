@@ -24,36 +24,37 @@ const WEATHER_NOW = {
 // Seconds lost driving through the pit lane, on top of the stationary time
 export const PIT_LANE = 18
 
-// Mechanical trouble, with the original game's ticker wording
+// Mechanical trouble, with the original game's ticker wording.
+// Every car carries a fair share of risk; worn parts add a little more.
 const PROBLEMS = {
   engine: {
     stat: 'power',
-    base: 0.0009,
-    per: 0.0001,
-    fatal: 0.55,
+    base: 0.003,
+    per: 0.00003,
+    fatal: 0.5,
     out: 'Retired - turbo failure',
     pit: 'Engine sick - Coming into pits',
   },
   gearbox: {
     stat: 'power',
-    base: 0.0007,
-    per: 0.00006,
-    fatal: 0.55,
+    base: 0.0022,
+    per: 0.00002,
+    fatal: 0.5,
     out: 'Retired - gearbox failure',
     pit: 'Gearbox problems - Pit stop due',
   },
   chassis: {
     stat: 'car',
-    base: 0.0008,
-    per: 0.0001,
+    base: 0.0025,
+    per: 0.00003,
     fatal: 0.45,
     out: 'Retired - suspension failure',
     pit: 'Suspension damage - Pit stop due',
   },
   brakes: {
     stat: 'car',
-    base: 0.0006,
-    per: 0.00006,
+    base: 0.0019,
+    per: 0.00002,
     fatal: 0.45,
     out: 'Retired - brake failure',
     pit: 'Brake problems - Pit stop due',

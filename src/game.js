@@ -8,6 +8,7 @@ import { management } from './scenes/management.js'
 import { briefing } from './scenes/briefing.js'
 import { race } from './scenes/race.js'
 import { weatherReport } from './scenes/weatherReport.js'
+import { editor } from './scenes/editor.js'
 import { pitstop } from './scenes/pitstop.js'
 import { results } from './scenes/results.js'
 import { standings } from './scenes/standings.js'
@@ -23,6 +24,7 @@ const SCENES = {
   lineup,
   management,
   weatherReport,
+  editor,
   briefing,
   race,
   pitstop,

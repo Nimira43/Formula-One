@@ -3,6 +3,8 @@ import { drawCar, CAR_W } from '../sprites.js'
 import { createRace, formatTime } from '../sim.js'
 import {
   buildBackdrop,
+  buildCrowds,
+  CROWD_Y,
   drawBlimp,
   drawLights,
   drawFlagman,
@@ -59,6 +61,11 @@ export function race(game) {
   let note = ''
   let noteTime = 0
   let whooshed = new Set()
+  const crowds = buildCrowds()
+  let look = 'centre' // where the crowd are looking
+  const BLIMP_RIGHT = 262
+  const BLIMP_LEFT = 4
+  let blimpX = BLIMP_RIGHT
 
   // Lap 0: everyone on the grid, no gaps yet
   function gridChart() {
@@ -186,6 +193,12 @@ export function race(game) {
       .map((c, i) => ({ ...c, i, x: W - (beatTime - c.delay) * SPEED }))
       .filter((c) => beatTime >= c.delay && c.x > -CAR_PX)
       .sort((a, b) => a.lane - b.lane)
+    // The crowd turn to follow the cars, and keep looking that way after
+    if (visible.length) {
+      const mid =
+        visible.reduce((sum, c) => sum + c.x + CAR_PX / 2, 0) / visible.length
+      look = mid > W / 2 ? 'right' : 'left'
+    }
     for (const c of visible) {
       if (!whooshed.has(c.i)) {
         whooshed.add(c.i)
@@ -261,6 +274,9 @@ export function race(game) {
     update(dt) {
       t += dt
       phaseTime += dt
+      const target =
+        BLIMP_RIGHT - (BLIMP_RIGHT - BLIMP_LEFT) * (chart.lap / r.laps)
+      blimpX += (target - blimpX) * Math.min(1, dt * 1.5)
       if (noteTime > 0) noteTime -= dt
 
       if (phase === 'grid') {
@@ -294,15 +310,19 @@ export function race(game) {
     },
 
     draw(s) {
-      s.setBorder(C.BLUE)
+      // The border takes the leader's colours, as in the original
+      const leader =
+        phase === 'grid' || phase === 'start' ? r.entries[0] : r.order()[0]
+      s.setBorder(leader ? C[leader.team.colour] : C.BLUE)
       s.ctx.drawImage(backdrop, 0, 0)
       if (r.weather !== 'dry')
         s.rect(0, 0, W, 72, r.weather === 'heavy' ? C.WHITE : C.CYAN)
-      // The blimp drifts slowly across, passing behind the lap chart
-      const span = W + 80
-      drawBlimp(s.ctx, W - ((t * 6) % span), 22)
+      // The blimp crosses the sky as the laps go by: top right on the grid,
+      // top left by the last lap, passing behind the lap chart on the way
+      drawBlimp(s.ctx, Math.round(blimpX), 22 + Math.round(Math.sin(t * 0.8)))
       drawPanel(s)
 
+      if (phase === 'start' && phaseTime > 0.3) look = 'left'
       if (phase === 'grid' || phase === 'start') drawGrid(s)
       else {
         drawStream(s)
@@ -314,6 +334,7 @@ export function race(game) {
             Math.floor(t / 0.15) % 2 === 0,
           )
       }
+      s.ctx.drawImage(crowds[look], 0, CROWD_Y)
       drawRain(s)
       drawTicker(s)
     },
